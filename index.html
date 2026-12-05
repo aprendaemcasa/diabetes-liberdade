@@ -225,27 +225,64 @@
         </div>
     </section>
 
-    <!-- AVALIAÇÕES DE CLIENTES (prints reais) -->
-    <!--
-      COMO USAR: salve os prints reais de mensagens de alunos (WhatsApp) na pasta "avaliacoes/"
-      ao lado desta página, com os nomes print1.jpg, print2.jpg, ... print6.jpg.
-      Apague ou borre o número de telefone e a foto do cliente antes de publicar.
-      Print que não existir some sozinho da página.
-    -->
-    <section id="avaliacoes" class="px-4 py-20">
-        <div class="max-w-5xl mx-auto">
+    <!-- DEPOIMENTOS -->
+    <section id="avaliacoes" class="px-4 py-20 bg-black/20">
+        <div class="max-w-6xl mx-auto">
             <div class="text-center mb-12">
+                <span class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-bold px-4 py-2 rounded-full uppercase tracking-widest mb-5">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    Relatos de alunos
+                </span>
                 <h2 class="text-3xl md:text-5xl font-bold mb-3">O que os alunos <span class="accent">estão dizendo</span></h2>
-                <p class="text-slate-400">Mensagens reais que recebemos no WhatsApp.</p>
+                <p class="text-slate-400">Confira os relatos compartilhados por alunos sobre a experiência com o conteúdo.</p>
             </div>
-            <div class="columns-1 sm:columns-2 md:columns-3 gap-5 [&>figure]:mb-5">
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print1.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print2.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print3.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print4.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print5.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
-                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print6.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <article class="card rounded-xl p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400 text-black flex items-center justify-center font-black text-lg">RS</div>
+                        <div>
+                            <h3 class="text-lg font-bold normal-case">Ricardo S.</h3>
+                            <p class="text-xs text-slate-500">Relato enviado por aluno</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">“Sinceramente? Eu achei que era mentira. Não entendo nada de fio, de voltagem, nada. Mas o curso é tão mastigado que em 10 dias eu já estava instalando o primeiro motor. Cobrei R$ 200 só de mão de obra. O cara pagou na hora, no PIX. O curso custou 10 reais, eu ganhei 200. A conta é simples.”</p>
+                </article>
+
+                <article class="card rounded-xl p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400 text-black flex items-center justify-center font-black text-lg">MO</div>
+                        <div>
+                            <h3 class="text-lg font-bold normal-case">Marcos Oliveira</h3>
+                            <p class="text-xs text-slate-500">Relato enviado por aluno</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">“Tava com o aluguel atrasado e não sabia onde conseguir dinheiro rápido. Comecei a aplicar as dicas de como conseguir cliente no bairro e, na primeira semana, fechei 3 instalações. Fiz R$ 450 limpo. Não é fortuna, mas tirou o sono de quem não sabia como ia comer amanhã. Melhor 10 reais que já gastei na vida.”</p>
+                </article>
+
+                <article class="card rounded-xl p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400 text-black flex items-center justify-center font-black text-lg">AL</div>
+                        <div>
+                            <h3 class="text-lg font-bold normal-case">André Luiz</h3>
+                            <p class="text-xs text-slate-500">Relato enviado por aluno</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">“Eu já fazia uns bicos, mas trabalhava errado e ganhava pouco. Depois que vi as aulas de ‘Compra Certa’, comecei a lucrar não só na instalação, mas indicando o motor certo pro cliente e ganhando comissão na peça. Hoje faço média de 2 serviços por dia. Meu faturamento saltou de 1k pra quase 5k por mês. O método é bruto!”</p>
+                </article>
+
+                <article class="card rounded-xl p-6 md:p-8">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-12 h-12 rounded-full bg-yellow-400 text-black flex items-center justify-center font-black text-lg">FM</div>
+                        <div>
+                            <h3 class="text-lg font-bold normal-case">Felipe M.</h3>
+                            <p class="text-xs text-slate-500">Relato enviado por aluno</p>
+                        </div>
+                    </div>
+                    <p class="text-slate-300 leading-relaxed">“9,90? Eu achei que era golpe por ser barato demais. Mas quando abri as 50 aulas, vi que o cara entregou tudo. Não tem enrolação, não tem teoria chata. É: faz isso, liga aquilo, cobra tanto. Fiz meu primeiro dinheiro em 3 dias. Se você não comprar isso aqui, você é burro.”</p>
+                </article>
             </div>
+            <p class="text-xs text-slate-500 text-center mt-7">Os relatos são experiências individuais e não representam garantia de resultados. Os resultados dependem de fatores como prática, dedicação e demanda local.</p>
         </div>
     </section>
 
