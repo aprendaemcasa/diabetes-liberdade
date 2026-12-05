@@ -3,279 +3,372 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profissão Instalador de Portões | Lucro Rápido</title>
+    <title>Guia de Portão Eletrônico do Zero | Aprenda a instalar e resolver</title>
+    <meta name="description" content="+50 videoaulas e PDFs para aprender portão eletrônico do zero. Acesso imediato por R$ 9,90.">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Meta Pixel -->
+    <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init','1573290757137188');fbq('track','PageView');
+    </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Oswald:wght@600;700&display=swap');
+
         :root {
-            --industrial-dark: #0f1115;
-            --industrial-surface: #1a1d23;
-            --warning-yellow: #fbbf24;
-            --warning-yellow-dark: #b45309;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
+            --bg: #0b0d11;
+            --surface: #151920;
+            --accent: #facc15;
+            --accent-dark: #ca8a04;
+            --zap: #22c55e;
         }
 
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: var(--industrial-dark); 
-            color: var(--text-main);
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #f1f5f9;
             overflow-x: hidden;
         }
-        
-        h1, h2, h3 { 
-            font-family: 'Oswald', sans-serif; 
-            text-transform: uppercase; 
-            letter-spacing: -0.02em;
+
+        h1, h2, h3 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -0.01em;
         }
 
-        /* Textura de metal escovado/industrial no fundo */
-        .industrial-bg {
-            background-image: 
+        .bg-grid {
+            background-image:
+                radial-gradient(circle at 50% 0%, rgba(250, 204, 21, 0.10) 0%, transparent 60%),
                 radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
-            background-size: 40px 40px;
+            background-size: 100% 100%, 36px 36px;
         }
 
-        .caution-border {
+        .caution {
             border: 4px solid transparent;
-            border-image: repeating-linear-gradient(
-                45deg, 
-                var(--warning-yellow), 
-                var(--warning-yellow) 20px, 
-                #000 20px, 
-                #000 40px
-            ) 4;
+            border-image: repeating-linear-gradient(45deg, var(--accent), var(--accent) 18px, #000 18px, #000 36px) 4;
         }
 
-        .btn-industrial {
-            background-color: var(--warning-yellow);
-            color: #000;
-            box-shadow: 0 4px 0 #b45309;
-            transition: all 0.1s active;
+        .accent { color: var(--accent); }
+
+        .btn-zap {
+            background: var(--zap);
+            color: #052e12;
+            box-shadow: 0 5px 0 #15803d;
+            transition: transform .1s, box-shadow .1s;
+        }
+        .btn-zap:active { transform: translateY(4px); box-shadow: 0 1px 0 #15803d; }
+
+        .card {
+            background: linear-gradient(145deg, #1a1f27, #12161c);
+            border: 1px solid #2b3442;
         }
 
-        .btn-industrial:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 #000;
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
         }
 
-        .metal-card {
-            background: linear-gradient(145deg, #1e2229, #14171c);
-            border: 1px solid #334155;
-            box-shadow: 5px 5px 15px #0a0c10, -5px -5px 15px #1f242d;
-        }
-
-        .text-glow-yellow {
-            text-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
-        }
-
-        .price-highlight {
-            color: var(--warning-yellow);
-            text-shadow: 2px 2px 0px #000;
-        }
+        details summary::-webkit-details-marker { display: none; }
+        details[open] .chev { transform: rotate(180deg); }
     </style>
 </head>
-<body class="industrial-bg">
+<body class="bg-grid pb-24 md:pb-0">
 
-    <!-- HERO SECTION -->
-    <section class="relative px-4 py-20 md:py-32 text-center max-w-6xl mx-auto">
-        <div class="inline-flex items-center gap-2 bg-yellow-500/10 border border-yellow-500/30 text-yellow-500 text-xs font-bold px-4 py-1.5 rounded-sm mb-8 uppercase tracking-widest">
-            <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-            Oportunidade de Renda Imediata
+    <!-- BARRA DO TOPO -->
+    <div class="w-full bg-[var(--accent)] text-black text-center text-xs md:text-sm font-extrabold py-2 px-3 uppercase tracking-tight">
+        ⚡ Acesso imediato depois do pagamento • Só R$ 9,90 • Garantia de 7 dias
+    </div>
+
+    <!-- HERO -->
+    <section class="px-4 pt-14 pb-16 md:pt-24 md:pb-24 text-center max-w-5xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 text-yellow-300 text-xs font-bold px-4 py-1.5 rounded-sm mb-8 uppercase tracking-widest">
+            <i data-lucide="wrench" class="w-4 h-4"></i>
+            Curso prático • Do absoluto zero
         </div>
-        
-        <h1 class="text-5xl md:text-8xl font-black leading-[1.1] mb-8">
-            Pare de Ser Escravo e Monte sua <br>
-            <span class="text-warning-yellow text-glow-yellow">Máquina de Imprimir Dinheiro</span>
+
+        <h1 class="text-4xl md:text-7xl font-bold leading-[1.05] mb-6">
+            Nunca mexeu com <br class="hidden md:block">
+            <span class="accent">portão eletrônico?</span>
         </h1>
-        
-        <p class="text-lg md:text-2xl text-slate-400 mb-12 max-w-3xl mx-auto leading-relaxed">
-            Enquanto você dorme, tem gente ganhando <span class="text-white font-bold underline decoration-yellow-500">R$ 300 por hora</span> instalando motores de portão. Você vai continuar assistindo ou vai dominar a profissão que paga qualquer um com coragem?
+        <p class="text-2xl md:text-4xl font-bold text-white mb-8" style="font-family:'Oswald',sans-serif;text-transform:uppercase">
+            Aprenda a instalar e resolver do zero
         </p>
-        
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
-            <a href="#checkout" class="btn-industrial w-full sm:w-auto font-black text-xl py-6 px-12 rounded-sm uppercase tracking-tighter transition-all">
-                Quero Lucrar Agora!
-            </a>
-            <div class="flex items-center gap-3 text-slate-500 font-medium">
-                <div class="flex -space-x-2">
-                    <div class="w-8 h-8 rounded-full bg-slate-700 border-2 border-slate-900"></div>
-                    <div class="w-8 h-8 rounded-full bg-slate-600 border-2 border-slate-900"></div>
-                    <div class="w-8 h-8 rounded-full bg-slate-500 border-2 border-slate-900"></div>
-                </div>
-                <span class="text-sm">+1.2k alunos lucrando</span>
-            </div>
-        </div>
-    </section>
 
-    <!-- PROFIT CALCULATOR -->
-    <section class="px-4 py-16 max-w-5xl mx-auto">
-        <div class="caution-border bg-slate-900 p-8 md:p-12 text-center">
-            <h2 class="text-3xl md:text-5xl font-bold mb-12">Simule seu <span class="text-warning-yellow">Faturamento Mensal</span></h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-8 rounded-sm bg-slate-800/50 border border-slate-700">
-                    <p class="text-slate-400 text-sm uppercase font-bold mb-2">1 Serviço / Dia</p>
-                    <p class="text-4xl font-black text-white">R$ 3.000<span class="text-lg text-slate-500">/mês</span></p>
-                </div>
-                <div class="p-8 rounded-sm bg-yellow-500/10 border-2 border-warning-yellow relative overflow-hidden">
-                    <div class="absolute top-0 right-0 bg-warning-yellow text-black text-[10px] font-black px-3 py-1 rounded-bl-sm uppercase">Recomendado</div>
-                    <p class="text-warning-yellow text-sm uppercase font-bold mb-2">2 Serviços / Dia</p>
-                    <p class="text-5xl font-black text-white">R$ 6.000<span class="text-lg text-slate-500">/mês</span></p>
-                </div>
-                <div class="p-8 rounded-sm bg-slate-800/50 border border-slate-700">
-                    <p class="text-slate-400 text-sm uppercase font-bold mb-2">3 Serviços / Dia</p>
-                    <p class="text-4xl font-black text-white">R$ 9.000<span class="text-lg text-slate-500">/mês</span></p>
-                </div>
-            </div>
-            <p class="mt-8 text-slate-500 italic text-sm">Cálculo baseado em ticket médio de R$ 150,00 por mão de obra simples.</p>
-        </div>
-    </section>
+        <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed">
+            São <strong class="text-white">+50 videoaulas e PDFs</strong> mostrando, passo a passo, como funciona o motor, como é feita a instalação e como achar o defeito quando o portão trava. Explicado do jeito mais simples possível, para quem está começando.
+        </p>
 
-    <!-- WHY THIS BUSINESS -->
-    <section class="px-4 py-24 bg-black/40">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-6xl font-bold mb-4">Por que isso é <span class="text-warning-yellow">Dinheiro Fácil?</span></h2>
-                <p class="text-slate-400 max-w-2xl mx-auto">Enquanto outros lutam por vagas de emprego, você cria sua própria fonte de renda com demanda infinita.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-6">
-                <div class="metal-card p-8 rounded-sm flex gap-6">
-                    <div class="w-14 h-14 shrink-0 rounded-sm bg-yellow-500/10 flex items-center justify-center text-warning-yellow">
-                        <i data-lucide="zap" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2">Investimento Ridículo</h3>
-                        <p class="text-slate-400 leading-relaxed">Esqueça faculdades caras. Com ferramentas básicas e este guia, você começa a faturar na primeira semana.</p>
-                    </div>
-                </div>
-                <div class="metal-card p-8 rounded-sm flex gap-6">
-                    <div class="w-14 h-14 shrink-0 rounded-sm bg-yellow-500/10 flex items-center justify-center text-warning-yellow">
-                        <i data-lucide="users" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2">Demanda Insaciável</h3>
-                        <p class="text-slate-400 leading-relaxed">Todo portão quebra. O cliente não quer saber seu currículo, ele quer o portão funcionando e paga caro por isso.</p>
-                    </div>
-                </div>
-                <div class="metal-card p-8 rounded-sm flex gap-6">
-                    <div class="w-14 h-14 shrink-0 rounded-sm bg-yellow-500/10 flex items-center justify-center text-warning-yellow">
-                        <i data-lucide="clock" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2">Aprendizado Relâmpago</h3>
-                        <p class="text-slate-400 leading-relaxed">Método mastigado. Sem enrolação técnica. Você aprende a instalar, configurar e cobrar.</p>
-                    </div>
-                </div>
-                <div class="metal-card p-8 rounded-sm flex gap-6">
-                    <div class="w-14 h-14 shrink-0 rounded-sm bg-yellow-500/10 flex items-center justify-center text-warning-yellow">
-                        <i data-lucide="banknote" class="w-8 h-8"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-bold mb-2">PIX na Hora</h3>
-                        <p class="text-slate-400 leading-relaxed">Sem boleto, sem espera. Terminou o serviço, o dinheiro cai na conta instantaneamente.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- THE METHOD -->
-    <section class="px-4 py-24">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-4xl md:text-6xl font-bold mb-4">O Que Você Vai <span class="text-warning-yellow">Dominar</span></h2>
-                <p class="text-slate-400">Um treinamento completo do zero ao profissional.</p>
-            </div>
-            
-            <div class="grid md:grid-cols-4 gap-6">
-                <div class="metal-card p-8 rounded-sm text-center relative group">
-                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-warning-yellow text-black rounded-sm flex items-center justify-center font-black text-lg z-10">1</div>
-                    <i data-lucide="shopping-cart" class="w-12 h-12 text-warning-yellow mx-auto mb-6 group-hover:scale-110 transition-transform"></i>
-                    <h3 class="text-xl font-bold mb-3">Compra Certa</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Indique o motor certo e lucre também na venda das peças para o cliente.</p>
-                </div>
-                <div class="metal-card p-8 rounded-sm text-center relative group">
-                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-warning-yellow text-black rounded-sm flex items-center justify-center font-black text-lg z-10">2</div>
-                    <i data-lucide="cpu" class="w-12 h-12 text-warning-yellow mx-auto mb-6 group-hover:scale-110 transition-transform"></i>
-                    <h3 class="text-xl font-bold mb-3">Técnica</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">A lógica de funcionamento para resolver qualquer problema em minutos.</p>
-                </div>
-                <div class="metal-card p-8 rounded-sm text-center relative group">
-                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-warning-yellow text-black rounded-sm flex items-center justify-center font-black text-lg z-10">3</div>
-                    <i data-lucide="wrench" class="w-12 h-12 text-warning-yellow mx-auto mb-6 group-hover:scale-110 transition-transform"></i>
-                    <h3 class="text-xl font-bold mb-3">Instalação</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Passo a passo da montagem profissional para garantir satisfação total.</p>
-                </div>
-                <div class="metal-card p-8 rounded-sm text-center relative group">
-                    <div class="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 bg-warning-yellow text-black rounded-sm flex items-center justify-center font-black text-lg z-10">4</div>
-                    <i data-lucide="trending-up" class="w-12 h-12 text-warning-yellow mx-auto mb-6 group-hover:scale-110 transition-transform"></i>
-                    <h3 class="text-xl font-bold mb-3">Escala</h3>
-                    <p class="text-slate-400 text-sm leading-relaxed">Como conseguir clientes no seu bairro e cobrar o preço justo.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- OFFER SECTION -->
-    <section id="checkout" class="px-4 py-24 bg-black">
-        <div class="max-w-3xl mx-auto relative">
-            <div class="absolute -inset-1 bg-gradient-to-r from-yellow-500 to-amber-600 rounded-sm blur opacity-20"></div>
-            
-            <div class="relative bg-slate-900 rounded-sm border border-warning-yellow/30 p-8 md:p-16 text-center shadow-2xl">
-                <h2 class="text-3xl md:text-5xl font-bold mb-6">Pare de Dar Desculpas e <br><span class="text-warning-yellow">Mude de Vida</span></h2>
-                
-                <div class="mb-12">
-                    <span class="text-slate-500 line-through text-2xl block mb-2">De R$ 97,00</span>
-                    <span class="text-7xl md:text-9xl font-black price-highlight">R$ 9,90</span>
-                </div>
-                
-                <div class="space-y-4 mb-12 text-left max-w-md mx-auto">
-                    <div class="flex items-center gap-4 p-4 rounded-sm bg-slate-800/50 border border-slate-700">
-                        <i data-lucide="play-circle" class="w-6 h-6 text-warning-yellow"></i>
-                        <span class="text-slate-200 font-medium">50 Aulas Práticas em Vídeo</span>
-                    </div>
-                    <div class="flex items-center gap-4 p-4 rounded-sm bg-slate-800/50 border border-slate-700">
-                        <i data-lucide="file-text" class="w-6 h-6 text-warning-yellow"></i>
-                        <span class="text-slate-200 font-medium">20 Materiais de Apoio e Guias</span>
-                    </div>
-                    <div class="flex items-center gap-4 p-4 rounded-sm bg-slate-800/50 border border-slate-700">
-                        <i data-lucide="infinity" class="w-6 h-6 text-warning-yellow"></i>
-                        <span class="text-slate-200 font-medium">Acesso Vitalício ao Conteúdo</span>
-                    </div>
-                </div>
-
-                <a href="https://wa.me/SEUNUMERO" class="btn-industrial block w-full font-black text-2xl py-7 rounded-sm uppercase tracking-tighter transition-transform active:scale-95">
-                    Quero Minha Liberdade Agora!
-                </a>
-                <p class="mt-6 text-slate-500 text-sm flex items-center justify-center gap-2">
-                    <i data-lucide="lock" class="w-4 h-4"></i> Pagamento Seguro e Acesso Imediato
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- GUARANTEE -->
-    <section class="px-4 py-24 text-center max-w-3xl mx-auto">
-        <div class="inline-flex items-center justify-center w-20 h-20 rounded-sm bg-yellow-500/10 text-warning-yellow mb-8">
-            <i data-lucide="shield-check" class="w-10 h-10"></i>
-        </div>
-        <h2 class="text-3xl md:text-5xl font-bold mb-6">Risco Zero</h2>
-        <p class="text-slate-400 text-lg leading-relaxed">
-            Se você não aprender a fazer dinheiro com esse método, eu te devolvo cada centavo dos R$ 9,90. <br class="hidden md:block"> 
-            <span class="text-white font-bold">O risco é todo meu, o lucro é todo seu.</span>
+        <a href="#oferta" class="btn-zap pulse inline-flex items-center justify-center gap-3 w-full sm:w-auto font-black text-lg md:text-xl py-5 px-10 rounded-md uppercase">
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            Quero o curso por R$ 9,90
+        </a>
+        <p class="mt-5 text-slate-400 text-sm flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 text-green-400"></i>
+            Pagamento seguro • Acesso na hora • 7 dias de garantia
         </p>
     </section>
 
-    <footer class="py-12 text-center text-slate-600 text-xs border-t border-slate-800">
-        <p>&copy; 2024 Profissão Instalador de Portões. Todos os direitos reservados.</p>
+    <!-- IDENTIFICAÇÃO -->
+    <section class="px-4 py-16 bg-black/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">Esse curso é pra <span class="accent">você</span> se...</h2>
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="card p-7 rounded-md">
+                    <i data-lucide="alert-octagon" class="w-9 h-9 accent mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">O portão travou</h3>
+                    <p class="text-slate-400 leading-relaxed">E você não faz ideia se é o motor, a placa, o fim de curso ou o controle. Fica refém de esperar alguém vir olhar.</p>
+                </div>
+                <div class="card p-7 rounded-md">
+                    <i data-lucide="hand" class="w-9 h-9 accent mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Nunca mexeu com isso</h3>
+                    <p class="text-slate-400 leading-relaxed">Sem curso técnico, sem experiência. Você quer começar do básico, entendendo cada peça antes de pôr a mão.</p>
+                </div>
+                <div class="card p-7 rounded-md">
+                    <i data-lucide="hammer" class="w-9 h-9 accent mb-4"></i>
+                    <h3 class="text-xl font-bold mb-2">Quer aprender um serviço prático</h3>
+                    <p class="text-slate-400 leading-relaxed">Portão eletrônico tem em todo bairro. Saber instalar e fazer manutenção é uma habilidade útil pra você, pra família e pra quem pedir ajuda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE VAI APRENDER -->
+    <section class="px-4 py-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-14">
+                <h2 class="text-3xl md:text-5xl font-bold mb-3">O que você vai <span class="accent">aprender</span></h2>
+                <p class="text-slate-400">Do primeiro contato com o motor até a manutenção.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-5">
+                <div class="card p-7 rounded-md flex gap-5">
+                    <div class="w-12 h-12 shrink-0 rounded-md bg-yellow-400 text-black flex items-center justify-center font-black text-xl">1</div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Portões e motores</h3>
+                        <ul class="text-slate-400 space-y-1 text-sm">
+                            <li>✅ Tipos de portão e de automatizador</li>
+                            <li>✅ Principais componentes e pra que serve cada um</li>
+                            <li>✅ Ferramentas e materiais usados</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card p-7 rounded-md flex gap-5">
+                    <div class="w-12 h-12 shrink-0 rounded-md bg-yellow-400 text-black flex items-center justify-center font-black text-xl">2</div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Instalação</h3>
+                        <ul class="text-slate-400 space-y-1 text-sm">
+                            <li>✅ Fundamentos da instalação, passo a passo</li>
+                            <li>✅ O que conferir antes de ligar o motor</li>
+                            <li>✅ Erros comuns de quem está começando</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card p-7 rounded-md flex gap-5">
+                    <div class="w-12 h-12 shrink-0 rounded-md bg-yellow-400 text-black flex items-center justify-center font-black text-xl">3</div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Funcionamento e diagnóstico</h3>
+                        <ul class="text-slate-400 space-y-1 text-sm">
+                            <li>✅ Como funciona o sistema de automatização</li>
+                            <li>✅ Problemas mais comuns e possíveis causas</li>
+                            <li>✅ O que observar quando o portão trava</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card p-7 rounded-md flex gap-5">
+                    <div class="w-12 h-12 shrink-0 rounded-md bg-yellow-400 text-black flex items-center justify-center font-black text-xl">4</div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-2">Manutenção</h3>
+                        <ul class="text-slate-400 space-y-1 text-sm">
+                            <li>✅ Manutenção preventiva</li>
+                            <li>✅ Cuidados com os componentes</li>
+                            <li>✅ Inspeção de motor e estrutura</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="px-4 py-20 bg-black/40">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-4">Como <span class="accent">funciona</span></h2>
+            <p class="text-slate-400 text-center mb-12 max-w-xl mx-auto">Simples e rápido. Em poucos minutos você já está assistindo à primeira aula.</p>
+
+            <div class="grid md:grid-cols-3 gap-5">
+                <div class="card p-7 rounded-md text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-500/15 flex items-center justify-center">
+                        <i data-lucide="shopping-cart" class="w-7 h-7 text-green-400"></i>
+                    </div>
+                    <p class="text-xs font-bold accent uppercase mb-1">Passo 1</p>
+                    <h3 class="text-lg font-bold mb-2">Clica no botão verde</h3>
+                    <p class="text-slate-400 text-sm">Você vai para o checkout seguro e paga R$ 9,90.</p>
+                </div>
+                <div class="card p-7 rounded-md text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-yellow-400/15 flex items-center justify-center">
+                        <i data-lucide="play-circle" class="w-7 h-7 accent"></i>
+                    </div>
+                    <p class="text-xs font-bold accent uppercase mb-1">Passo 2</p>
+                    <h3 class="text-lg font-bold mb-2">Recebe o acesso na hora</h3>
+                    <p class="text-slate-400 text-sm">Assim que o pagamento é confirmado, o acesso às videoaulas e PDFs é liberado.</p>
+                </div>
+                <div class="card p-7 rounded-md text-center">
+                    <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-yellow-400/15 flex items-center justify-center">
+                        <i data-lucide="badge-check" class="w-7 h-7 accent"></i>
+                    </div>
+                    <p class="text-xs font-bold accent uppercase mb-1">Passo 3</p>
+                    <h3 class="text-lg font-bold mb-2">Estuda no seu ritmo</h3>
+                    <p class="text-slate-400 text-sm">Pelo celular ou computador, quantas vezes quiser. Acesso vitalício.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÕES DE CLIENTES (prints reais) -->
+    <!--
+      COMO USAR: salve os prints reais de mensagens de alunos (WhatsApp) na pasta "avaliacoes/"
+      ao lado desta página, com os nomes print1.jpg, print2.jpg, ... print6.jpg.
+      Apague ou borre o número de telefone e a foto do cliente antes de publicar.
+      Print que não existir some sozinho da página.
+    -->
+    <section id="avaliacoes" class="px-4 py-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl font-bold mb-3">O que os alunos <span class="accent">estão dizendo</span></h2>
+                <p class="text-slate-400">Mensagens reais que recebemos no WhatsApp.</p>
+            </div>
+            <div class="columns-1 sm:columns-2 md:columns-3 gap-5 [&>figure]:mb-5">
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print1.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print2.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print3.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print4.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print5.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+                <figure class="break-inside-avoid card rounded-md p-2"><img src="avaliacoes/print6.jpg" alt="Mensagem de aluno" loading="lazy" class="w-full rounded" onerror="this.closest('figure').remove()"></figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- OFERTA -->
+    <section id="oferta" class="px-4 py-20">
+        <div class="max-w-2xl mx-auto">
+            <div class="caution bg-[#10141a] p-7 md:p-12 text-center">
+                <h2 class="text-3xl md:text-5xl font-bold mb-8">Tudo o que você <span class="accent">recebe</span></h2>
+
+                <div class="space-y-3 mb-8 text-left">
+                    <div class="flex items-center gap-4 p-4 rounded-md bg-slate-800/50 border border-slate-700">
+                        <i data-lucide="play-circle" class="w-6 h-6 accent shrink-0"></i>
+                        <span class="font-medium">+50 videoaulas do Guia de Portão Eletrônico</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-md bg-slate-800/50 border border-slate-700">
+                        <i data-lucide="file-text" class="w-6 h-6 accent shrink-0"></i>
+                        <span class="font-medium">PDFs de apoio: checklist de ferramentas, guia de problemas comuns e ficha de manutenção</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-md bg-slate-800/50 border border-slate-700">
+                        <i data-lucide="award" class="w-6 h-6 accent shrink-0"></i>
+                        <span class="font-medium">Certificado de conclusão com o seu nome</span>
+                    </div>
+                    <div class="flex items-center gap-4 p-4 rounded-md bg-slate-800/50 border border-slate-700">
+                        <i data-lucide="infinity" class="w-6 h-6 accent shrink-0"></i>
+                        <span class="font-medium">Acesso vitalício</span>
+                    </div>
+                </div>
+
+                <div class="rounded-md border-2 border-dashed border-green-500/60 bg-green-500/5 p-5 mb-10 text-left flex gap-4">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-green-400 shrink-0"></i>
+                    <div>
+                        <p class="font-black text-green-400 uppercase text-sm mb-1">Garantia de 7 dias</p>
+                        <p class="text-slate-300 text-sm leading-relaxed">Se não gostar do conteúdo, é só pedir o reembolso em até 7 dias após a compra. Você recebe 100% do valor de volta.</p>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <p class="text-slate-400 text-sm mb-2">Acesso completo ao curso</p>
+                    <p class="text-5xl font-black accent mb-6">R$ 9,90</p>
+                    <a href="https://pay.wiapy.com/K1NwkQ77Vnod" class="js-checkout btn-zap inline-flex items-center justify-center gap-3 w-full font-black text-lg py-5 px-8 rounded-md uppercase">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        Quero acessar agora
+                    </a>
+                    <p class="text-slate-500 text-xs mt-4">Pagamento processado com segurança</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="px-4 py-20 bg-black/40">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-5xl font-bold text-center mb-12">Perguntas <span class="accent">frequentes</span></h2>
+
+            <div class="space-y-3">
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Preciso ter experiência?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Não. O curso começa do básico, explicando os tipos de portão, os componentes e as ferramentas antes de qualquer instalação.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">Como eu recebo o curso?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Logo depois que o pagamento é confirmado, o acesso às videoaulas e aos PDFs é liberado. Confira também seu e-mail.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">E se eu não gostar?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Você tem 7 dias de garantia. Se não gostar, pede o reembolso e recebe o valor de volta.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">É presencial?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Não. É 100% online: você assiste pelo celular ou computador, no seu horário, quantas vezes quiser.</p>
+                </details>
+                <details class="card rounded-md p-5">
+                    <summary class="flex justify-between items-center cursor-pointer font-bold">O acesso expira?<i data-lucide="chevron-down" class="chev w-5 h-5 transition-transform"></i></summary>
+                    <p class="text-slate-400 mt-3">Não. O acesso é vitalício.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="px-4 py-20 text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-5xl font-bold mb-6">O próximo portão que travar <br><span class="accent">você já vai saber o que fazer</span></h2>
+        <p class="text-slate-400 text-lg mb-10">Acesso imediato por R$ 9,90, com 7 dias de garantia.</p>
+        <a href="https://pay.wiapy.com/K1NwkQ77Vnod" class="js-checkout btn-zap inline-flex items-center justify-center gap-3 w-full sm:w-auto font-black text-lg md:text-xl py-5 px-10 rounded-md uppercase">
+            <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+            Quero o curso
+        </a>
+    </section>
+
+    <footer class="py-10 px-4 text-center text-slate-600 text-xs border-t border-slate-800 space-y-2">
+        <p>© 2026 Guia de Portão Eletrônico do Zero. Todos os direitos reservados.</p>
+        <p class="max-w-xl mx-auto">Este é um curso educacional. Não prometemos ganhos financeiros: resultados dependem da prática e da dedicação de cada pessoa. Em instalações elétricas, siga sempre as normas de segurança.</p>
     </footer>
+
+    <!-- BOTÃO FIXO NO CELULAR -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full p-3 bg-black/90 backdrop-blur-sm border-t border-slate-800 z-50">
+        <a href="https://pay.wiapy.com/K1NwkQ77Vnod" class="js-checkout btn-zap flex items-center justify-center gap-2 w-full font-black text-base py-4 rounded-md uppercase">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            Quero o curso • R$ 9,90
+        </a>
+    </div>
 
     <script>
         lucide.createIcons();
+
+        // Esconde a seção de avaliações se nenhum print carregar
+        window.addEventListener('load', function () {
+            var sec = document.getElementById('avaliacoes');
+            if (sec && !sec.querySelector('figure')) sec.remove();
+        });
+
+        // Repassa UTMs / fbclid da página para o checkout (rastreio na UTMify)
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','src','sck'];
+            document.querySelectorAll('a.js-checkout').forEach(function (a) {
+                var url = new URL(a.href);
+                keep.forEach(function (k) { if (params.get(k)) url.searchParams.set(k, params.get(k)); });
+                a.href = url.toString();
+                a.addEventListener('click', function () {
+                    if (window.fbq) fbq('track', 'InitiateCheckout', { value: 9.90, currency: 'BRL' });
+                });
+            });
+        })();
     </script>
 </body>
 </html>
